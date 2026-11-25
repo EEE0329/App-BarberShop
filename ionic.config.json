@@ -1,0 +1,7 @@
+{
+  "name": "AppBarberShop",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
