@@ -1,0 +1,64 @@
+<ion-content class="ion-padding">
+
+  <div class="login-container">
+
+    <div class="logo">
+      <img
+        src="assets/Logo.png"
+        alt="Logo Barber Shop"
+        width="120"
+      >
+    </div>
+
+    <h1>App Barber Shop</h1>
+
+    <p>Tu próximo corte empieza aquí.</p>
+
+    <div class="formulario">
+
+      <ion-item>
+        <ion-input
+          label="Nombre"
+          labelPlacement="stacked"
+          placeholder="Tu nombre"
+          [(ngModel)]="nombre">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Correo electrónico"
+          labelPlacement="stacked"
+          type="email"
+          placeholder="nombre@correo.com"
+          [(ngModel)]="correo">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Contraseña"
+          labelPlacement="stacked"
+          type="password"
+          placeholder="********"
+          [(ngModel)]="password">
+        </ion-input>
+      </ion-item>
+
+      <ion-button
+        expand="block"
+        (click)="iniciarSesion()">
+
+        Iniciar sesión
+
+      </ion-button>
+
+    </div>
+
+    <p class="nota">
+      App Barber Shop · Tu estilo, tu mejor versión.
+    </p>
+
+  </div>
+
+</ion-content>

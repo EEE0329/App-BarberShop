@@ -1,0 +1,29 @@
+.zoom-container {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid #594a1c;
+  touch-action: none;
+}
+
+.zoom-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+ion-item {
+  margin-bottom: 8px;
+  border: 1px solid #594a1c;
+  border-radius: 6px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+ion-card-title {
+  font-size: 18px;
+}

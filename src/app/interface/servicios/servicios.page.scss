@@ -1,0 +1,22 @@
+.servicio-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.servicio-info h2 {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.servicio-info p {
+  font-size: 12px;
+}
+
+.nota {
+  font-size: 12px;
+  margin-top: 25px;
+}

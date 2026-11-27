@@ -1,0 +1,117 @@
+<ion-menu
+  menuId="principal"
+  contentId="main-content"
+  side="start"
+  type="overlay"
+  [disabled]="!barber.estaLogueado()"
+  [swipeGesture]="barber.estaLogueado()">
+
+  <ion-header>
+
+    <ion-toolbar>
+      <ion-title>Menú principal</ion-title>
+    </ion-toolbar>
+
+  </ion-header>
+
+  <ion-content>
+
+    <div class="menu-logo">
+
+      <ion-icon name="cut-outline"></ion-icon>
+
+      <h2>App Barber Shop</h2>
+
+      <p>Tu estilo, tu mejor versión.</p>
+
+    </div>
+
+    <ion-list>
+
+      <ion-menu-toggle [autoHide]="false">
+
+        <ion-item
+          button
+          routerLink="/tabs/inicio">
+
+          <ion-icon
+            name="home-outline"
+            slot="start">
+          </ion-icon>
+
+          <ion-label>Inicio</ion-label>
+
+        </ion-item>
+
+        <ion-item
+          button
+          routerLink="/tabs/servicios">
+
+          <ion-icon
+            name="cut-outline"
+            slot="start">
+          </ion-icon>
+
+          <ion-label>Servicios</ion-label>
+
+        </ion-item>
+
+        <ion-item
+          button
+          routerLink="/tabs/citas">
+
+          <ion-icon
+            name="calendar-outline"
+            slot="start">
+          </ion-icon>
+
+          <ion-label>Reservar cita</ion-label>
+
+        </ion-item>
+
+        <ion-item
+          button
+          routerLink="/tabs/gestos">
+
+          <ion-icon
+            name="hand-left-outline"
+            slot="start">
+          </ion-icon>
+
+          <ion-label>Gestos interactivos</ion-label>
+
+        </ion-item>
+
+        <ion-item
+          button
+          routerLink="/tabs/perfil">
+
+          <ion-icon
+            name="person-outline"
+            slot="start">
+          </ion-icon>
+
+          <ion-label>Mi perfil</ion-label>
+
+        </ion-item>
+
+      </ion-menu-toggle>
+
+      <ion-item
+        button
+        (click)="cerrarSesion()">
+
+        <ion-icon
+          name="log-out-outline"
+          slot="start">
+        </ion-icon>
+
+        <ion-label>Cerrar sesión</ion-label>
+
+      </ion-item>
+
+    </ion-list>
+
+  </ion-content>
+
+</ion-menu>

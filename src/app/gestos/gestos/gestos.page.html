@@ -1,0 +1,187 @@
+<ion-header>
+
+  <ion-toolbar>
+
+    <ion-buttons slot="start">
+      <ion-menu-button menu="principal"></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title>Gestos</ion-title>
+
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- GESTO 2: PULL-TO-REFRESH -->
+
+  <ion-refresher
+    slot="fixed"
+    (ionRefresh)="actualizar($event)">
+
+    <ion-refresher-content
+      pullingText="Desliza para actualizar"
+      refreshingSpinner="crescent">
+    </ion-refresher-content>
+
+  </ion-refresher>
+
+  <h1>Gestos interactivos</h1>
+
+  <p>Demostración de los cuatro gestos móviles.</p>
+
+  <!-- GESTO 1: SWIPE -->
+
+  <ion-card>
+
+    <ion-card-header>
+      <ion-card-title>1. Swipe</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      Desliza una cita hacia la izquierda
+      para eliminarla.
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <p *ngIf="citas.length === 0">
+    Reserva una cita para probar los gestos.
+  </p>
+
+  <ion-list>
+
+    <ion-item-sliding *ngFor="let cita of citas">
+
+      <ion-item>
+
+        <ion-label>
+
+          <h2>{{ cita.servicio }}</h2>
+
+          <p>{{ cita.fecha }} - {{ cita.hora }}</p>
+
+        </ion-label>
+
+      </ion-item>
+
+      <ion-item-options side="end">
+
+        <ion-item-option
+          color="danger"
+          (click)="eliminar(cita.id)">
+
+          Eliminar
+
+        </ion-item-option>
+
+      </ion-item-options>
+
+    </ion-item-sliding>
+
+  </ion-list>
+
+  <ion-card>
+
+    <ion-card-header>
+      <ion-card-title>
+        2. Pull-to-refresh
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      Desliza hacia abajo desde la parte
+      superior para actualizar las citas.
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <!-- GESTO 3: PINCH / ZOOM -->
+
+  <ion-card>
+
+    <ion-card-header>
+      <ion-card-title>3. Pinch / Zoom</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <p>Utiliza dos dedos para ampliar la imagen.</p>
+
+      <div
+        class="zoom-container"
+        (touchstart)="iniciarZoom($event)"
+        (touchmove)="moverZoom($event)"
+        (touchend)="finalizarZoom()"
+        (touchcancel)="finalizarZoom()">
+
+        <img
+          src="assets/barber.jpg"
+          alt="Interior de la peluquería"
+          [style.transform]="'scale(' + escala + ')'">
+
+      </div>
+
+      <p>Zoom: {{ escala.toFixed(1) }}x</p>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        (click)="restablecerZoom()">
+
+        Restablecer zoom
+
+      </ion-button>
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <!-- GESTO 4: LONG-PRESS -->
+
+  <ion-card>
+
+    <ion-card-header>
+      <ion-card-title>4. Long-press</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      Mantén presionada una cita durante
+      700 milisegundos para abrir su menú.
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <ion-list>
+
+    <ion-item
+      *ngFor="let cita of citas"
+      (pointerdown)="iniciarPresion($event, cita)"
+      (pointermove)="moverPresion($event)"
+      (pointerup)="cancelarPresion()"
+      (pointercancel)="cancelarPresion()"
+      (pointerleave)="cancelarPresion()"
+      (contextmenu)="$event.preventDefault()">
+
+      <ion-label>
+
+        <h2>{{ cita.servicio }}</h2>
+
+        <p>{{ cita.barbero }}</p>
+
+        <p>{{ cita.fecha }} - {{ cita.hora }}</p>
+
+      </ion-label>
+
+    </ion-item>
+
+  </ion-list>
+
+</ion-content>

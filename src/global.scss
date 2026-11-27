@@ -35,3 +35,86 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+ion-content {
+  --background: #050505;
+  --color: #d4af37;
+}
+
+ion-card {
+  background: #141414;
+  border: 1px solid #594a1c;
+  border-radius: 10px;
+  margin: 12px 0;
+  box-shadow: none;
+}
+
+ion-card-title {
+  color: #d4af37;
+}
+
+ion-card-subtitle,
+ion-card-content {
+  color: #b8b09d;
+}
+
+ion-item {
+  --background: #141414;
+  --color: #d4af37;
+  --border-color: #594a1c;
+  --padding-start: 12px;
+}
+
+ion-list {
+  background: transparent;
+}
+
+ion-input,
+ion-select {
+  --color: #eeeeee;
+}
+
+ion-button {
+  --border-radius: 6px;
+  text-transform: none;
+  font-weight: 600;
+}
+
+ion-tab-bar {
+  border-top: 1px solid #594a1c;
+}
+
+ion-tab-button {
+  --color: #aaaaaa;
+  --color-selected: #d4af37;
+}
+
+h1, h2, h3 {
+  color: #d4af37;
+}
+
+p {
+  color: #b8b09d;
+}
+
+.gold-box {
+  background: #141414;
+  border: 1px solid #594a1c;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.page-description {
+  color: #b8b09d;
+  font-size: 14px;
+}
+
+ion-alert {
+  --background: #191919;
+}
+
+ion-action-sheet {
+  --background: #191919;
+  --button-color: #d4af37;
+}

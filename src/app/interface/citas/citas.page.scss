@@ -1,0 +1,42 @@
+ion-item {
+  border: 1px solid #594a1c;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+ion-datetime {
+  --background: #141414;
+  --background-rgb: 20, 20, 20;
+  border: 1px solid #594a1c;
+  border-radius: 8px;
+  color: #d4af37;
+  margin: auto;
+  width: 100%;
+  max-width: 100%;
+}
+
+.horarios {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.horarios ion-button {
+  margin: 0;
+  font-size: 12px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+ion-item-sliding {
+  margin-bottom: 10px;
+}
+
+.resumen-vacio {
+  text-align: center;
+  color: #888888;
+  font-size: 13px;
+  padding: 15px 0;
+}

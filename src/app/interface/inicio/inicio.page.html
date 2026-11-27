@@ -1,0 +1,77 @@
+<ion-header>
+  <ion-toolbar>
+
+    <ion-buttons slot="start">
+      <ion-menu-button menu="principal"></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title>App Barber Shop</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <h1>¡Hola, {{ barber.obtenerUsuario() }}!</h1>
+
+  <p>Es un buen día para un buen corte.</p>
+
+  <ion-card>
+
+    <ion-card-header>
+      <ion-card-title>
+        Tu estilo,<br>
+        tu mejor versión.
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      Descubre lo nuevo en la barbería.
+    </ion-card-content>
+
+  </ion-card>
+
+  <h2>Servicios destacados</h2>
+
+  <p>Elige tu próximo look.</p>
+
+  <ion-list>
+
+    <ion-item
+      *ngFor="let servicio of barber.servicios"
+      button
+      (click)="reservar(servicio.id)">
+
+      <ion-label>
+        {{ servicio.nombre }}
+      </ion-label>
+
+      <ion-icon
+        name="chevron-forward-outline"
+        slot="end">
+      </ion-icon>
+
+    </ion-item>
+
+  </ion-list>
+
+  <ion-button
+    expand="block"
+    (click)="reservar()">
+
+    Reservar ahora
+
+  </ion-button>
+
+  <ion-fab
+    slot="fixed"
+    vertical="bottom"
+    horizontal="end">
+
+    <ion-fab-button (click)="reservar()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+
+  </ion-fab>
+
+</ion-content>

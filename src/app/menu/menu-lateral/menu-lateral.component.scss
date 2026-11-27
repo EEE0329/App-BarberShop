@@ -1,0 +1,32 @@
+ion-menu {
+  --width: 280px;
+}
+
+.menu-logo {
+  text-align: center;
+  padding: 30px 15px;
+  border-bottom: 1px solid #594a1c;
+}
+
+.menu-logo ion-icon {
+  font-size: 55px;
+  color: #d4af37;
+}
+
+.menu-logo h2 {
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.menu-logo p {
+  font-size: 12px;
+}
+
+ion-item {
+  --background: #101010;
+  --min-height: 55px;
+}
+
+ion-item ion-icon {
+  color: #d4af37;
+}

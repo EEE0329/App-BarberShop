@@ -1,0 +1,80 @@
+<ion-header>
+
+  <ion-toolbar>
+
+    <ion-buttons slot="start">
+      <ion-menu-button menu="principal"></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title>Nuestros servicios</ion-title>
+
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-refresher
+    slot="fixed"
+    (ionRefresh)="actualizar($event)">
+
+    <ion-refresher-content
+      pullingText="Desliza para actualizar"
+      refreshingSpinner="crescent">
+    </ion-refresher-content>
+
+  </ion-refresher>
+
+  <h1>Nuestros Servicios</h1>
+
+  <p>Elige el servicio ideal para ti.</p>
+
+  <ion-list>
+
+    <ion-card *ngFor="let servicio of barber.servicios">
+
+      <ion-card-header>
+
+        <ion-card-title>
+          {{ servicio.nombre }}
+        </ion-card-title>
+
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <p>{{ servicio.descripcion }}</p>
+
+        <div class="servicio-info">
+
+          <div>
+
+            <h2>RD${{ servicio.precio }}</h2>
+
+            <p>
+              {{ servicio.duracion }} min de servicio
+            </p>
+
+          </div>
+
+          <ion-button
+            size="small"
+            (click)="seleccionar(servicio.id)">
+
+            Seleccionar
+
+          </ion-button>
+
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </ion-list>
+
+  <p class="nota">
+    Precios en pesos dominicanos (RD$).
+  </p>
+
+</ion-content>
