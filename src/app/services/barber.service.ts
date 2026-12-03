@@ -26,6 +26,7 @@ export interface Cita {
 
 }
 
+// Registra el servicio para utilizarlo en toda la aplicación//
 @Injectable({
   providedIn: 'root'
 })
@@ -41,6 +42,7 @@ export class BarberService {
 
   }
 
+  // Servicios disponibles en la barbería//
   servicios: Servicio[] = [
 
     {
@@ -69,6 +71,7 @@ export class BarberService {
 
   ];
 
+  // Barberos disponibles//
   barberos = [
 
     'Luis Martínez',
@@ -77,6 +80,7 @@ export class BarberService {
 
   ];
 
+  // Horarios disponibles para reservar//
   horarios = [
 
     '09:00',
@@ -90,6 +94,7 @@ export class BarberService {
 
   ];
 
+  // Identificador del servicio seleccionado//
   servicioSeleccionado = 0;
 
   // Consultar citas almacenadas localmente.
@@ -113,6 +118,7 @@ export class BarberService {
 
   }
 
+  // Obtiene el nombre del usuario//
   obtenerUsuario(): string {
 
     return localStorage.getItem('usuario')
@@ -120,6 +126,7 @@ export class BarberService {
 
   }
 
+  // Obtiene el correo del usuario//
   obtenerCorreo(): string {
 
     return localStorage.getItem('correo')
@@ -127,6 +134,7 @@ export class BarberService {
 
   }
 
+  // Guarda los datos del usuario//
   guardarUsuario(nombre: string, correo: string) {
 
     localStorage.setItem('usuario', nombre);
@@ -135,6 +143,7 @@ export class BarberService {
 
   }
 
+  // Cierra la sesión y elimina los datos del usuario//
   cerrarSesion() {
 
     localStorage.removeItem('usuario');
