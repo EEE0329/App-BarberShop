@@ -1,0 +1,34 @@
+
+<ng-container
+  *ngIf="network.conexion$ | async; else offline">
+
+  <div class="network-banner online">
+
+    <ion-icon name="wifi-outline"></ion-icon>
+
+    <span>En línea</span>
+
+  </div>
+
+</ng-container>
+
+<ng-template #offline>
+
+  <div class="network-banner offline">
+
+    <ion-icon name="cloud-offline-outline"></ion-icon>
+
+    <div>
+
+      <strong>Sin conexión</strong>
+
+      <p>
+        Estás sin conexión, tus datos se
+        guardarán localmente.
+      </p>
+
+    </div>
+
+  </div>
+
+</ng-template>
