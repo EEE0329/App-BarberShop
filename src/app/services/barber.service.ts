@@ -1,14 +1,21 @@
+
 import { Injectable } from '@angular/core';
 
+import { OfflineSyncService } from
+  '../modo_offline/offline-sync.service';
+
 export interface Servicio {
+
   id: number;
   nombre: string;
   descripcion: string;
   precio: number;
   duracion: number;
+
 }
 
 export interface Cita {
+
   id: number;
   servicio: string;
   barbero: string;
@@ -16,6 +23,7 @@ export interface Cita {
   hora: string;
   precio: number;
   duracion: number;
+
 }
 
 @Injectable({
@@ -23,11 +31,18 @@ export interface Cita {
 })
 export class BarberService {
 
+  constructor(
+    private offline: OfflineSyncService
+  ) {}
+
   estaLogueado(): boolean {
+
     return !!localStorage.getItem('correo');
+
   }
 
   servicios: Servicio[] = [
+
     {
       id: 1,
       nombre: 'Corte Clásico',
@@ -35,6 +50,7 @@ export class BarberService {
       precio: 300,
       duracion: 30
     },
+
     {
       id: 2,
       nombre: 'Fade',
@@ -42,6 +58,7 @@ export class BarberService {
       precio: 400,
       duracion: 45
     },
+
     {
       id: 3,
       nombre: 'Arreglo de Barba',
@@ -49,15 +66,19 @@ export class BarberService {
       precio: 200,
       duracion: 20
     }
+
   ];
 
   barberos = [
+
     'Luis Martínez',
     'Carlos Rodríguez',
     'Miguel Pérez'
+
   ];
 
   horarios = [
+
     '09:00',
     '10:00',
     '11:00',
@@ -66,68 +87,60 @@ export class BarberService {
     '15:00',
     '16:00',
     '17:00'
+
   ];
 
   servicioSeleccionado = 0;
 
+  // Consultar citas almacenadas localmente.
   obtenerCitas(): Cita[] {
-    const datos = localStorage.getItem('citas');
 
-    return datos ? JSON.parse(datos) : [];
+    return this.offline.cargarLocal();
+
   }
 
-  guardarCita(cita: Cita): boolean {
+  // Guardar una cita mediante Ionic Storage.
+  async guardarCita(cita: Cita): Promise<boolean> {
 
-    const citas = this.obtenerCitas();
+    return await this.offline.crearCita(cita);
 
-    const ocupada = citas.some(c =>
-      c.fecha === cita.fecha &&
-      c.barbero === cita.barbero &&
-      c.hora === cita.hora
-    );
-
-    if (ocupada) {
-      return false;
-    }
-
-    citas.push(cita);
-
-    localStorage.setItem(
-      'citas',
-      JSON.stringify(citas)
-    );
-
-    return true;
   }
 
-  eliminarCita(id: number): void {
+  // Eliminar una cita y registrar el cambio.
+  async eliminarCita(id: number): Promise<void> {
 
-    const citas = this.obtenerCitas()
-      .filter(cita => cita.id !== id);
+    await this.offline.eliminarCita(id);
 
-    localStorage.setItem(
-      'citas',
-      JSON.stringify(citas)
-    );
   }
 
   obtenerUsuario(): string {
+
     return localStorage.getItem('usuario')
       || 'Cliente';
+
   }
 
   obtenerCorreo(): string {
+
     return localStorage.getItem('correo')
       || '';
+
   }
 
   guardarUsuario(nombre: string, correo: string) {
+
     localStorage.setItem('usuario', nombre);
+
     localStorage.setItem('correo', correo);
+
   }
 
   cerrarSesion() {
+
     localStorage.removeItem('usuario');
+
     localStorage.removeItem('correo');
+
   }
+
 }

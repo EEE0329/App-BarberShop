@@ -11,6 +11,8 @@
 
   </ion-toolbar>
 
+  <app-network-banner></app-network-banner>
+
 </ion-header>
 
 <ion-content class="ion-padding">
@@ -156,16 +158,32 @@
 
   <ion-button
     expand="block"
-    [disabled]="!servicioActual || !barbero || !fecha || !hora"
+    [disabled]="guardando || !servicioActual || !barbero || !fecha || !hora"
     (click)="confirmarCita()">
 
-    Confirmar cita
+    {{ guardando ? 'Guardando...' : 'Confirmar cita' }}
 
   </ion-button>
 
   <!-- LISTADO DE CITAS RESERVADAS -->
 
   <h2>Mis citas</h2>
+  <div
+    class="estado-pendiente"
+    *ngIf="offline.pendientes$ | async as cantidad">
+
+    {{ cantidad }} operación(es) pendiente(s)
+    de sincronización.
+
+  </div>
+
+  <div
+    class="mensaje-sync"
+    *ngIf="offline.mensaje$ | async as mensaje">
+
+    {{ mensaje }}
+
+  </div>
 
   <p *ngIf="citas.length === 0">
     Todavía no tienes citas reservadas.

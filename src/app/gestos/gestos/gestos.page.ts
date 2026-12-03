@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { NetworkBannerComponent } from
+  '../../detector_red/network-banner/network-banner.component';
 
 import {
   IonHeader,
@@ -56,7 +58,8 @@ import {
     IonItemOption,
     IonRefresher,
     IonRefresherContent,
-    IonButton
+    IonButton,
+    NetworkBannerComponent
   ]
 })
 export class GestosPage {
@@ -93,11 +96,46 @@ export class GestosPage {
 
   // GESTO 1: SWIPE
 
-  eliminar(id: number) {
+  async eliminar(id: number) {
 
-    this.barber.eliminarCita(id);
+    try {
 
-    this.cargarCitas();
+      await this.barber.eliminarCita(id);
+
+      this.cargarCitas();
+
+      const toast =
+        await this.toastController.create({
+
+          message: 'Cita eliminada correctamente.',
+
+          duration: 1500,
+
+          color: 'primary'
+
+        });
+
+      await toast.present();
+
+    } catch (error) {
+
+      console.error(error);
+
+      const toast =
+        await this.toastController.create({
+
+          message: 'No se pudo eliminar la cita.',
+
+          duration: 2000,
+
+          color: 'danger'
+
+        });
+
+      await toast.present();
+
+    }
+
   }
 
   // GESTO 2: PULL-TO-REFRESH
@@ -224,8 +262,8 @@ export class GestosPage {
           {
             text: 'Eliminar cita',
             role: 'destructive',
-            handler: () => {
-              this.eliminar(cita.id);
+            handler: async () => {
+             await this.eliminar(cita.id);
             }
           },
           {
