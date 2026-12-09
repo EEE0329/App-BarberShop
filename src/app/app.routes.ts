@@ -64,29 +64,40 @@ import { Routes } from '@angular/router';
 import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
+
   {
     path: 'login',
     loadComponent: () =>
       import('./login/login.page')
         .then(m => m.LoginPage)
   },
+
   {
     path: 'tabs',
-
     canActivate: [authGuard],
     canActivateChild: [authGuard],
-
     loadChildren: () =>
       import('./tabs/tabs.routes')
         .then(m => m.routes)
   },
+
+  {
+    path: 'bluetooth',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/bluetooth/bluetooth.page')
+        .then(m => m.BluetoothPage)
+  },
+
   {
     path: '',
     redirectTo: 'login',
     pathMatch: 'full'
   },
+
   {
     path: '**',
     redirectTo: 'login'
   }
+
 ];

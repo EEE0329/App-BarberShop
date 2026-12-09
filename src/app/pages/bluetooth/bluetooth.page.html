@@ -1,0 +1,47 @@
+<ion-header>
+
+  <ion-toolbar color="primary">
+
+    <ion-title>
+      Bluetooth
+    </ion-title>
+
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content>
+
+  <ion-button
+    expand="block"
+    color="success"
+    (click)="escanearDispositivos()"
+    [disabled]="escaneando">
+
+    {{ escaneando ? 'Escaneando...' : 'Escanear Dispositivos' }}
+
+  </ion-button>
+
+  <ion-list *ngIf="dispositivos.length > 0">
+
+    <ion-item *ngFor="let dispositivo of dispositivos">
+
+      <ion-label>
+
+        {{ dispositivo }}
+
+      </ion-label>
+
+    </ion-item>
+
+  </ion-list>
+
+  <div
+    *ngIf="!escaneando && dispositivos.length === 0"
+    style="text-align:center;padding:20px;">
+
+    No se han encontrado dispositivos.
+
+  </div>
+
+</ion-content>
