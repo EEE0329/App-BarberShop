@@ -1,78 +1,106 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
+/* ==========================================
+   APP BARBER SHOP - ESTILOS GLOBALES
+========================================== */
 
-/* Core CSS required for Ionic components to work properly */
+/* Ionic Framework */
+
 @import "@ionic/angular/css/core.css";
-
-/* Basic CSS for apps built with Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
+/* Utilidades Ionic */
+
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+/* Modo oscuro */
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+@import "@ionic/angular/css/palettes/dark.system.css";
 
-ion-content {
-  --background: #050505;
-  --color: #d4af37;
+/* Leaflet */
+
+@import "leaflet/dist/leaflet.css";
+
+
+/* ==========================================
+   VARIABLES DE COLOR
+========================================== */
+
+:root {
+  --barber-background: #050505;
+  --barber-card: #141414;
+  --barber-gold: #d4af37;
+  --barber-border: #594a1c;
+  --barber-text: #eeeeee;
 }
 
+
+/* ==========================================
+   CONTENIDO PRINCIPAL
+========================================== */
+
+ion-content {
+  --background: var(--barber-background);
+  --color: var(--barber-text);
+}
+
+
+/* ==========================================
+   TARJETAS
+========================================== */
+
 ion-card {
-  background: #141414;
-  border: 1px solid #594a1c;
+  background: var(--barber-card);
+  border: 1px solid var(--barber-border);
   border-radius: 10px;
   margin: 12px 0;
   box-shadow: none;
 }
 
 ion-card-title {
-  color: #d4af37;
+  color: var(--barber-gold);
 }
 
 ion-card-subtitle,
 ion-card-content {
-  color: #eeeeee;
+  color: var(--barber-text);
 }
 
-ion-item {
-  --background: #141414;
-  --color: #d4af37;
-  --border-color: #594a1c;
-  --padding-start: 12px;
-}
+
+/* ==========================================
+   LISTAS
+========================================== */
 
 ion-list {
   background: transparent;
 }
 
+ion-item {
+  --background: var(--barber-card);
+  --color: var(--barber-gold);
+  --border-color: var(--barber-border);
+  --padding-start: 12px;
+}
+
+
+/* ==========================================
+   FORMULARIOS
+========================================== */
+
 ion-input,
 ion-select {
-  --color: #eeeeee;
+  --color: var(--barber-text);
 }
+
+
+/* ==========================================
+   BOTONES
+========================================== */
 
 ion-button {
   --border-radius: 6px;
@@ -80,35 +108,57 @@ ion-button {
   font-weight: 600;
 }
 
+
+/* ==========================================
+   NAVEGACION
+========================================== */
+
 ion-tab-bar {
-  border-top: 1px solid #594a1c;
+  border-top: 1px solid var(--barber-border);
 }
 
 ion-tab-button {
-  --color: #eeeeee;
-  --color-selected: #d4af37;
+  --color: var(--barber-text);
+  --color-selected: var(--barber-gold);
 }
 
-h1, h2, h3 {
-  color: #d4af37;
+
+/* ==========================================
+   TIPOGRAFIA
+========================================== */
+
+h1,
+h2,
+h3 {
+  color: var(--barber-gold);
 }
 
 p {
-  color: #eeeeee;
+  color: var(--barber-text);
 }
 
+
+/* ==========================================
+   COMPONENTES PERSONALIZADOS
+========================================== */
+
 .gold-box {
-  background: #141414;
-  border: 1px solid #594a1c;
+  background: var(--barber-card);
+  border: 1px solid var(--barber-border);
   border-radius: 8px;
   padding: 16px;
   margin-bottom: 16px;
 }
 
 .page-description {
-  color: #eeeeee;
+  color: var(--barber-text);
   font-size: 14px;
 }
+
+
+/* ==========================================
+   ALERTAS
+========================================== */
 
 ion-alert {
   --background: #191919;
@@ -116,5 +166,23 @@ ion-alert {
 
 ion-action-sheet {
   --background: #191919;
-  --button-color: #d4af37;
+  --button-color: var(--barber-gold);
+}
+
+
+/* ==========================================
+   MAPAS LEAFLET
+========================================== */
+
+.leaflet-container {
+  background: #e5e5e5;
+  font-family: inherit;
+}
+
+.leaflet-control-zoom a {
+  color: #121212;
+}
+
+.leaflet-popup-content {
+  color: #121212;
 }

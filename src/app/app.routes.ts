@@ -1,70 +1,9 @@
-/*import type { Routes } from '@angular/router';
-
-export const routes: Routes = [
-  {
-    path: '',
-    loadChildren: () => import('./tabs/tabs.routes').then((m) => m.routes),
-  },
-  {
-    path: 'inicio',
-    loadComponent: () => import('./interface/inicio/inicio.page').then((m) => m.InicioPage),
-  },
-  {
-    path: 'servicios',
-    loadComponent: () => import('./interface/servicios/servicios.page').then((m) => m.ServiciosPage),
-  },
-  {
-    path: 'citas',
-    loadComponent: () => import('./interface/citas/citas.page').then((m) => m.CitasPage),
-  },
-  {
-    path: 'gestos',
-    loadComponent: () => import('./gestos/gestos/gestos.page').then((m) => m.GestosPage),
-  },
-  {
-    path: 'menu-lateral',
-    loadComponent: () => import('./menu/menu-lateral/menu-lateral.page').then((m) => m.MenuLateralPage),
-  },
-  {
-    path: 'login',
-    loadComponent: () => import('./login/login.page').then((m) => m.LoginPage),
-  },
-  {
-    path: 'perfil',
-    loadComponent: () => import('./perfil/perfil.page').then((m) => m.PerfilPage),
-  },
-];
-import { Routes } from '@angular/router';
-
-export const routes: Routes = [
-  {
-    path: 'login',
-    loadComponent: () =>
-      import('./login/login.page')
-        .then(m => m.LoginPage)
-  },
-  {
-    path: 'tabs',
-    loadChildren: () =>
-      import('./tabs/tabs.routes')
-        .then(m => m.routes)
-  },
-  {
-    path: '',
-    redirectTo: 'login',
-    pathMatch: 'full'
-  },
-  {
-    path: '**',
-    redirectTo: 'login'
-  }
-];*/
-
 import { Routes } from '@angular/router';
 import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
 
+  // Inicio de sesión
   {
     path: 'login',
     loadComponent: () =>
@@ -72,6 +11,7 @@ export const routes: Routes = [
         .then(m => m.LoginPage)
   },
 
+  // Navegación principal
   {
     path: 'tabs',
     canActivate: [authGuard],
@@ -81,6 +21,7 @@ export const routes: Routes = [
         .then(m => m.routes)
   },
 
+  // Conectividad Bluetooth
   {
     path: 'bluetooth',
     canActivate: [authGuard],
@@ -89,12 +30,23 @@ export const routes: Routes = [
         .then(m => m.BluetoothPage)
   },
 
+  // Geolocalización
+  {
+    path: 'ubicacion',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/ubicacion/ubicacion.page')
+        .then(m => m.UbicacionPage)
+  },
+
+  // Ruta inicial
   {
     path: '',
     redirectTo: 'login',
     pathMatch: 'full'
   },
 
+  // Rutas no encontradas
   {
     path: '**',
     redirectTo: 'login'

@@ -1,0 +1,113 @@
+/* Fondo principal */
+
+ion-content {
+  --background: #121212;
+}
+
+/* Barra superior */
+
+ion-toolbar {
+  --background: #1e1e1e;
+  --color: #ffffff;
+}
+
+/* Tarjetas */
+
+ion-card {
+  background: #1e1e1e;
+  color: #ffffff;
+  border-radius: 16px;
+  margin: 16px 0;
+}
+
+/* Títulos */
+
+ion-card-title {
+  color: #d4af37;
+  font-weight: bold;
+}
+
+/* Información GPS */
+
+ion-card-content p {
+  color: #ffffff;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+/* Botón */
+
+ion-button {
+  margin: 20px 0;
+  --background: #d4af37;
+  --color: #000000;
+  font-weight: bold;
+}
+
+/* Indicador de carga */
+
+.loading-container {
+  text-align: center;
+  margin-top: 25px;
+  color: #ffffff;
+}
+
+ion-spinner {
+  color: #d4af37;
+}
+
+/* Mensajes de error */
+
+.error-card {
+  border-left: 4px solid #ff4d4d;
+}
+
+.error-card ion-card-content {
+  color: #ff8080;
+}
+
+/* Mapa interactivo */
+
+#mapa-ubicacion {
+  width: 100%;
+  height: 350px;
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+ion-card-content {
+  overflow: hidden;
+}
+
+/* Estado del rastreo */
+
+.tracking-status {
+  text-align: center;
+  margin-top: 16px;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.tracking-status strong {
+  color: #d4af37;
+}
+
+/* Geofencing */
+
+.geofencing-status {
+  text-align: center;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.dentro-zona {
+  background: rgba(40, 167, 69, 0.15);
+  color: #55d879;
+}
+
+.fuera-zona {
+  background: rgba(220, 53, 69, 0.15);
+  color: #ff7070;
+}

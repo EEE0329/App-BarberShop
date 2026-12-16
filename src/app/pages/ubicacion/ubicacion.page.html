@@ -1,0 +1,180 @@
+
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>Mi Ubicación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Información principal -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Ubicación GPS</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      Consulta tu ubicación actual desde App Barber Shop.
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Obtener ubicación -->
+  <ion-button
+    expand="block"
+    color="warning"
+    [disabled]="cargando"
+    (click)="obtenerUbicacion()">
+
+    {{ cargando ? 'Obteniendo ubicación...' : 'Obtener mi ubicación' }}
+
+  </ion-button>
+
+  <!-- Indicador de carga -->
+  <div class="loading-container" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Obteniendo ubicación...</p>
+  </div>
+
+  <!-- Rastreo continuo -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Rastreo continuo</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <p>
+        Actualiza automáticamente tu ubicación
+        mientras el rastreo esté activado.
+      </p>
+
+      <ion-button
+        expand="block"
+        color="success"
+        [disabled]="rastreando"
+        (click)="iniciarRastreo()">
+
+        Iniciar rastreo
+
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        color="danger"
+        [disabled]="!rastreando"
+        (click)="detenerRastreo()">
+
+        Detener rastreo
+
+      </ion-button>
+
+      <p class="tracking-status">
+        Estado:
+        <strong>
+          {{ rastreando ? 'Rastreo activo' : 'Rastreo detenido' }}
+        </strong>
+      </p>
+
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Coordenadas GPS -->
+  <ion-card *ngIf="latitud !== null && longitud !== null">
+    <ion-card-header>
+      <ion-card-title>Coordenadas actuales</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <p>
+        <strong>Latitud:</strong>
+        {{ latitud }}
+      </p>
+
+      <p>
+        <strong>Longitud:</strong>
+        {{ longitud }}
+      </p>
+
+      <p>
+        <strong>Precisión:</strong>
+        {{ precision }} metros
+      </p>
+
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Mapa interactivo -->
+  <ion-card *ngIf="latitud !== null && longitud !== null">
+    <ion-card-header>
+      <ion-card-title>Mi posición en el mapa</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <div
+        #contenedorMapa
+        id="mapa-ubicacion">
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Geofencing -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        Geofencing - App Barber Shop
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <p>
+        Radio de cobertura:
+        <strong>{{ radioGeofencing }} metros</strong>
+      </p>
+
+      <p>
+        Mantén presionado un punto del mapa para
+        establecer la ubicación de la barbería.
+      </p>
+
+      <ng-container
+        *ngIf="distanciaBarberia !== null; else sinBarberia">
+
+        <p>
+          Distancia hasta la barbería:
+          <strong>
+            {{ distanciaBarberia | number:'1.0-1' }} metros
+          </strong>
+        </p>
+
+        <p
+          class="geofencing-status"
+          [class.dentro-zona]="dentroZona"
+          [class.fuera-zona]="!dentroZona">
+
+          {{ dentroZona
+            ? 'Estás dentro de la zona de la barbería'
+            : 'Estás fuera de la zona de la barbería' }}
+
+        </p>
+
+      </ng-container>
+
+      <ng-template #sinBarberia>
+        <p>
+          Ubicación de la barbería pendiente de configurar.
+        </p>
+      </ng-template>
+
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Mensajes de error -->
+  <ion-card *ngIf="mensajeError" class="error-card">
+    <ion-card-content>
+      {{ mensajeError }}
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
